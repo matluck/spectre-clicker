@@ -1,5 +1,7 @@
 # Spectre Clicker
 
+**English** | [Deutsch](README.de.md)
+
 Records mouse movement, clicks (left, right, middle, side buttons) and the mouse wheel, and replays the run 1:1 with the original timing.
 
 ## Download
