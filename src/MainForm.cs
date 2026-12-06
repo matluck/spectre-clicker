@@ -5,7 +5,7 @@ namespace MouseRecorder;
 internal sealed class MainForm : Form
 {
     private const string AppTitle = "Spectre Clicker";
-    private const string HotkeyText = "Strg + Alt + Q";
+    private const string HotkeyText = "Ctrl + Alt + Q";
     private const int HotkeyId = 1;
     private const uint VK_Q = 0x51;
 
@@ -52,14 +52,14 @@ internal sealed class MainForm : Form
 
         var repeatLabel = new Label
         {
-            Text = "Wiederholungen",
+            Text = "Repeats",
             AutoSize = true,
             Location = new Point(16, 86),
             ForeColor = Theme.Text,
         };
         var repeatHint = new Label
         {
-            Text = "∞ = endlos  ·  Shift = ±10",
+            Text = "∞ = endless  ·  Shift = ±10",
             AutoSize = true,
             Location = new Point(16, 106),
             ForeColor = Theme.TextMuted,
@@ -90,7 +90,7 @@ internal sealed class MainForm : Form
 
         _hotkeyCaption = new Label
         {
-            Text = "Notstopp jederzeit",
+            Text = "Emergency stop, anytime",
             AutoSize = true,
             Location = new Point(16, 202),
             ForeColor = Theme.TextMuted,
@@ -116,7 +116,7 @@ internal sealed class MainForm : Form
         _recorder.LimitReached += (_, _) => BeginInvoke(() =>
         {
             StopAll();
-            MessageBox.Show(this, "Die maximale Aufnahmelänge wurde erreicht. Die Aufnahme wurde beendet.",
+            MessageBox.Show(this, "The maximum recording length was reached. Recording has stopped.",
                 AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
         });
 
@@ -134,8 +134,8 @@ internal sealed class MainForm : Form
         if (!_hotkeyRegistered)
         {
             // Without an emergency stop an endless replay could not be interrupted, so replay stays disabled.
-            _hotkeyCaption.Text = $"{HotkeyText} ist belegt";
-            _hotkeyLabel.Text = "Repeat deaktiviert";
+            _hotkeyCaption.Text = $"{HotkeyText} is in use";
+            _hotkeyLabel.Text = "Repeat disabled";
             _hotkeyLabel.ForeColor = Theme.Record;
         }
 
@@ -190,7 +190,7 @@ internal sealed class MainForm : Form
 
         if (_recording is not null)
         {
-            var answer = MessageBox.Show(this, "Vorhandenen Lauf überschreiben?", AppTitle,
+            var answer = MessageBox.Show(this, "Overwrite the existing run?", AppTitle,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes)
             {
@@ -204,7 +204,7 @@ internal sealed class MainForm : Form
         }
         catch (Exception)
         {
-            MessageBox.Show(this, "Die Aufnahme konnte nicht gestartet werden.", AppTitle,
+            MessageBox.Show(this, "Recording could not be started.", AppTitle,
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
@@ -252,7 +252,7 @@ internal sealed class MainForm : Form
         }
         catch (Exception)
         {
-            MessageBox.Show(this, "Die Wiedergabe wurde wegen eines Fehlers abgebrochen.", AppTitle,
+            MessageBox.Show(this, "Playback was stopped because of an error.", AppTitle,
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
@@ -276,8 +276,8 @@ internal sealed class MainForm : Form
 
         Text = _state switch
         {
-            State.Recording => $"● Aufnahme – {AppTitle}",
-            State.Playing => $"▶ Wiedergabe – {AppTitle}",
+            State.Recording => $"● Recording – {AppTitle}",
+            State.Playing => $"▶ Playing – {AppTitle}",
             _ => AppTitle,
         };
 
@@ -288,12 +288,12 @@ internal sealed class MainForm : Form
     {
         _statusLabel.Text = _state switch
         {
-            State.Recording => $"Aufnahme läuft … {Format(_recorder.Elapsed)}, {_recorder.EventCount:N0} Ereignisse",
-            State.Playing => $"Wiedergabe läuft … Stoppen mit {HotkeyText}",
+            State.Recording => $"Recording … {Format(_recorder.Elapsed)}, {_recorder.EventCount:N0} events",
+            State.Playing => $"Playing … press {HotkeyText} to stop",
             _ when _recording is not null =>
-                $"Lauf bereit: {Format(TimeSpan.FromSeconds(_recording.DurationTicks / (double)System.Diagnostics.Stopwatch.Frequency))}, " +
-                $"{_recording.ClickCount:N0} Klicks",
-            _ => "Noch kein Lauf aufgezeichnet. Mit „Record“ starten.",
+                $"Run ready: {Format(TimeSpan.FromSeconds(_recording.DurationTicks / (double)System.Diagnostics.Stopwatch.Frequency))}, " +
+                $"{_recording.ClickCount:N0} clicks",
+            _ => "No run recorded yet. Press Record to start.",
         };
         _statusLabel.ForeColor = _state switch
         {

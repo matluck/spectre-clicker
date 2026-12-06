@@ -13,7 +13,7 @@ $iscc = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 
 if (-not $iscc) {
-    Write-Warning 'Inno Setup 6 nicht gefunden - Installer wurde nicht gebaut. Installation: winget install --id JRSoftware.InnoSetup -e'
+    Write-Warning 'Inno Setup 6 not found - installer was not built. Install it with: winget install --id JRSoftware.InnoSetup -e'
     return
 }
 

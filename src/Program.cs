@@ -12,14 +12,14 @@ internal static class Program
         using var mutex = new Mutex(true, MutexName, out bool createdNew);
         if (!createdNew)
         {
-            MessageBox.Show("Spectre Clicker läuft bereits.", "Spectre Clicker",
+            MessageBox.Show("Spectre Clicker is already running.", "Spectre Clicker",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
 
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (_, _) =>
-            MessageBox.Show("Ein unerwarteter Fehler ist aufgetreten.", "Spectre Clicker",
+            MessageBox.Show("An unexpected error occurred.", "Spectre Clicker",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
 
         ApplicationConfiguration.Initialize();

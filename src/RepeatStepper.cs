@@ -18,11 +18,11 @@ internal sealed class RepeatStepper : Control
             | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
         BackColor = Theme.Background;
         ForeColor = Theme.Text;
-        AccessibleName = "Wiederholungen";
+        AccessibleName = "Repeats";
         AccessibleRole = AccessibleRole.SpinButton;
 
-        _minus = new ModernButton { Glyph = ButtonGlyph.Minus, AccessibleName = "Weniger Wiederholungen", CornerRadius = 8 };
-        _plus = new ModernButton { Glyph = ButtonGlyph.Plus, AccessibleName = "Mehr Wiederholungen", CornerRadius = 8 };
+        _minus = new ModernButton { Glyph = ButtonGlyph.Minus, AccessibleName = "Fewer repeats", CornerRadius = 8 };
+        _plus = new ModernButton { Glyph = ButtonGlyph.Plus, AccessibleName = "More repeats", CornerRadius = 8 };
         _minus.Click += (_, _) => Step(-StepSize());
         _plus.Click += (_, _) => Step(StepSize());
         Controls.Add(_minus);
