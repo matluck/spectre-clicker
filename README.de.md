@@ -29,7 +29,22 @@ Voraussetzung: Windows 10 oder 11 (64 Bit). Die Releases werden von GitHub Actio
 
 Klicks auf das Programmfenster selbst (z. B. auf Stop) werden nicht aufgezeichnet.
 
-Für eine Endlosschleife *Repeats* auf ∞ stellen. Die Pause zwischen der letzten Aktion und dem Klick auf Stop bleibt als Pause zwischen den Durchläufen erhalten. Jeder Durchlauf beginnt an der Mausposition, an der die Aufnahme gestartet wurde.
+## Endlosschleife Schritt für Schritt
+
+1. **Vorbereiten.** Die Fenster, die automatisiert werden sollen, so anordnen, wie sie bei der Wiedergabe sein werden. Die Maus dorthin bewegen, wo der Lauf beginnen soll.
+2. **Aufnehmen.** Auf **● Record** klicken und die Bewegungen und Klicks ausführen.
+3. **Zum Start zurück.** Die Maus ungefähr dorthin zurückbewegen, wo Record geklickt wurde. Dann schließt der nächste Durchlauf fließend an, denn jeder Durchlauf beginnt an der Mausposition vom Start der Aufnahme.
+4. **Pause festlegen.** So lange warten, wie die Pause zwischen zwei Durchläufen sein soll. Die Zeit zwischen der letzten Aktion und dem Klick auf Stop wird zu dieser Pause.
+5. **Stoppen.** Auf **■ Stop** klicken.
+6. **Endlos wählen.** Neben *Repeats* so oft auf **−** klicken, bis **∞** erscheint (das Mausrad funktioniert auch).
+7. **Starten.** Auf **▶ Repeat** klicken. Der Lauf wiederholt sich jetzt, bis er gestoppt wird.
+8. **Schleife beenden.** **`Strg + Alt + Q`** drücken. Noch gedrückte Maustasten werden dabei automatisch losgelassen.
+
+Tipps:
+
+- Die aufgezeichneten Fenster zwischendurch nicht verschieben: Die Wiedergabe klickt auf dieselben Bildschirmpositionen, nicht auf dieselben Buttons.
+- Erst ein paar Durchläufe mit fester Anzahl (z. B. 3) testen, bevor auf ∞ umgestellt wird.
+- Während der Wiedergabe die Maus nicht anfassen, sonst mischen sich die eigenen Bewegungen mit der Wiedergabe.
 
 ## Sicherheit und Datenschutz
 

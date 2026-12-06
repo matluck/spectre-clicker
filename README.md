@@ -27,7 +27,22 @@ Requires Windows 10 or 11 (64-bit). Releases are built from this source code by 
 
 Clicks on the program window itself (e.g. on Stop) are not recorded.
 
-For an endless loop, set *Repeats* to ∞. The pause between your last action and pressing Stop is kept as the gap between runs, and each run starts at the cursor position where recording began.
+## Endless loop, step by step
+
+1. **Get ready.** Arrange the windows you want to automate the way they will be during playback. Move the mouse to where the run should begin.
+2. **Record.** Click **● Record** and perform your movements and clicks.
+3. **Return to the start.** Move the mouse back to roughly where you pressed Record. The next run then follows on smoothly, because each run starts at the cursor position where recording began.
+4. **Set the pause.** Wait as long as the pause between two runs should be. The time between your last action and pressing Stop becomes that pause.
+5. **Stop.** Click **■ Stop**.
+6. **Choose endless.** Click **−** next to *Repeats* until **∞** appears (the mouse wheel works too).
+7. **Start.** Click **▶ Repeat**. The run now repeats until you stop it.
+8. **Stop the loop.** Press **`Ctrl + Alt + Q`**. Any mouse button still held down is released automatically.
+
+Tips:
+
+- Do not move the windows you recorded in between: playback clicks the same screen positions, not the same buttons.
+- Try a few runs with a fixed number (e.g. 3) before switching to ∞.
+- Do not touch the mouse during playback; your movements would mix with the replay.
 
 ## Security and privacy
 
